@@ -1,3 +1,5 @@
+import { isHex } from './color'
+import { isTemplate } from './design'
 import { emptySupplier, type Invoice, type Party, type Supplier } from './invoice'
 
 /** An issued invoice keeps the supplier details it was issued with. The logo is left out to save space. */
@@ -9,6 +11,7 @@ export interface IssuedInvoice {
 export interface Data {
   supplier: Supplier
   logo: string // data URL
+  palette: string[] // colours found in the last imported picture
   nextNumber: string
   draft: Invoice | null
   recipients: Party[]
@@ -20,6 +23,7 @@ const KEY = 'rekviziti:v1'
 export const emptyData = (): Data => ({
   supplier: emptySupplier(),
   logo: '',
+  palette: [],
   nextNumber: '001',
   draft: null,
   recipients: [],
@@ -35,6 +39,18 @@ const isStoredInvoice = (v: unknown) =>
   typeof v.recipient.name === 'string' &&
   Array.isArray(v.items) &&
   v.items.every((i) => isObject(i) && typeof i.quantity === 'string' && typeof i.price === 'string')
+
+/** Fills in what older versions didn't store. A bad colour would stop the PDF from rendering. */
+function completeSupplier(raw: object): Supplier {
+  const base = emptySupplier()
+  const s = { ...base, ...raw }
+  return {
+    ...s,
+    template: isTemplate(s.template) ? s.template : base.template,
+    color: isHex(s.color) ? s.color : base.color,
+    accent: isHex(s.accent) ? s.accent : base.accent,
+  }
+}
 
 /** Accepts saved data or a backup file. Throws rather than half-loading something else. */
 export function parseData(json: string): Data {
@@ -53,7 +69,14 @@ export function parseData(json: string): Data {
   }
   const base = emptyData()
   const logo = typeof raw.logo === 'string' && /^data:image\/(png|jpeg);base64,/.test(raw.logo) ? raw.logo : ''
-  return { ...base, ...(raw as unknown as Data), logo, supplier: { ...base.supplier, ...raw.supplier } }
+  const data = { ...base, ...(raw as unknown as Data) }
+  return {
+    ...data,
+    logo,
+    palette: Array.isArray(raw.palette) ? raw.palette.filter(isHex) : [],
+    supplier: completeSupplier(raw.supplier),
+    issued: data.issued.map((r) => ({ ...r, supplier: completeSupplier(r.supplier) })),
+  }
 }
 
 /** Unreadable data is set aside under another key, never silently overwritten. */

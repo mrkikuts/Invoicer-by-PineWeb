@@ -1,3 +1,4 @@
+import type { TemplateId } from './design'
 import { divideRounded, parseCents, parseQuantity } from './money'
 
 export interface Party {
@@ -17,7 +18,9 @@ export interface Supplier extends Party {
   swift: string
   vatPayer: boolean
   vatRate: number
+  template: TemplateId
   color: string
+  accent: string
   paymentDays: number
   paymentMethod: string
   dealType: string
@@ -57,7 +60,9 @@ export const emptySupplier = (): Supplier => ({
   swift: '',
   vatPayer: false,
   vatRate: 21,
+  template: 'klasisks',
   color: '#10564a',
+  accent: '#c79a3b',
   paymentDays: 7,
   paymentMethod: 'Pārskaitījums',
   dealType: 'Pakalpojums',

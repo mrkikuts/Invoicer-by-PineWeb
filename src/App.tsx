@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AiPanel } from './components/AiPanel'
+import { DesignPage } from './components/DesignPage'
 import { Problems } from './components/fields'
 import { History } from './components/History'
 import { InvoiceForm } from './components/InvoiceForm'
@@ -12,9 +13,9 @@ import {
 import { formatCents } from './lib/money'
 import { loadData, rememberRecipient, saveData, type Data, type IssuedInvoice } from './lib/storage'
 
-type View = 'invoice' | 'history' | 'supplier'
+type View = 'invoice' | 'history' | 'design' | 'supplier'
 
-const VIEWS: [View, string][] = [['invoice', 'Rēķins'], ['history', 'Izrakstītie'], ['supplier', 'Mani dati']]
+const VIEWS: [View, string][] = [['invoice', 'Rēķins'], ['history', 'Izrakstītie'], ['design', 'Dizains'], ['supplier', 'Mani dati']]
 
 export function App() {
   const [loaded] = useState(loadData)
@@ -114,6 +115,8 @@ export function App() {
 
       <main>
         {view === 'supplier' && <SupplierForm data={data} onChange={patch} onDone={() => open('invoice')} />}
+
+        {view === 'design' && <DesignPage data={data} invoice={invoice} onChange={patch} />}
 
         {view === 'history' && (
           <History

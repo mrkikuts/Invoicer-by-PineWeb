@@ -1,28 +1,9 @@
 import { useState } from 'react'
 import { isValidIban, supplierProblems, VAT_RATES, type Supplier } from '../lib/invoice'
+import { fileToLogo } from '../lib/image'
 import { parseData, type Data } from '../lib/storage'
 import { Area, Field, Problems } from './fields'
 import { saveBlob } from './saveBlob'
-
-async function shrinkLogo(file: File): Promise<string> {
-  const url = URL.createObjectURL(file)
-  try {
-    const img = new Image()
-    img.src = url
-    await img.decode()
-    // An SVG without a size reports 0; draw it at the full size instead.
-    const w = img.naturalWidth || 480
-    const h = img.naturalHeight || 480
-    const scale = Math.min(1, 480 / Math.max(w, h))
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.max(1, Math.round(w * scale))
-    canvas.height = Math.max(1, Math.round(h * scale))
-    canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height)
-    return canvas.toDataURL('image/png')
-  } finally {
-    URL.revokeObjectURL(url)
-  }
-}
 
 interface Props {
   data: Data
@@ -107,7 +88,7 @@ export function SupplierForm({ data, onChange, onDone }: Props) {
       </section>
 
       <section className="card">
-        <h2>Rēķina izskats un noklusējumi</h2>
+        <h2>Logotips un noklusējumi</h2>
         <div className="grid">
           <div className="field wide">
             <span>Logotips</span>
@@ -121,7 +102,7 @@ export function SupplierForm({ data, onChange, onDone }: Props) {
                   const file = e.target.files?.[0]
                   if (!file) return
                   try {
-                    onChange({ logo: await shrinkLogo(file) })
+                    onChange({ logo: await fileToLogo(file) })
                     setLogoError('')
                   } catch {
                     setLogoError('Šo attēlu neizdevās atvērt. Izmēģini PNG vai JPG failu.')
@@ -132,7 +113,6 @@ export function SupplierForm({ data, onChange, onDone }: Props) {
             </div>
             {logoError && <small className="error">{logoError}</small>}
           </div>
-          <Field label="Krāsa" type="color" value={s.color} onValue={(color) => set({ color })} />
           <Field
             label="Apmaksas termiņš, dienas"
             type="number"

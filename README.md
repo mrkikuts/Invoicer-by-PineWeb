@@ -10,6 +10,7 @@ Savus datus (nosaukumu, reģistrācijas numuru, IBAN, logotipu) ievadi vienreiz.
 - **Bez konta un servera.** Dati glabājas tavā pārlūkā.
 - **Mazāk rakstīšanas.** Numurs, termiņš, kopsumma un summa vārdiem aizpildās paši. Klienti tiek atcerēti.
 - **PVN.** Der gan PVN maksātājiem (21, 12, 5, 0%), gan tiem, kas nav reģistrēti.
+- **Dizains.** Pieci izkārtojumi, gatavi krāsu salikumi un krāsas no tava logotipa vai paletes attēla.
 - **MI režīms.** Ielīmē saraksti ar klientu, un MI aizpilda rēķinu. Tu pārbaudi un lejupielādē.
 
 ### MI režīms
@@ -31,6 +32,8 @@ MI tikai nolasa tekstu. Summas un PVN rēķina programma, un rēķins nekad neti
 ## English
 
 Free invoice generator for small businesses in Latvia. The interface and the invoices are in Latvian. Enter your company details once, then add a recipient, items and prices, and download the PDF. There is no account and no backend: data stays in the browser's `localStorage`.
+
+Five invoice designs come with ready-made colourways. Brand colours can also be picked out of a logo or a picture of a colour palette. This happens in the browser, and text colours adjust so that any brand colour stays readable.
 
 AI mode turns a pasted conversation into a draft invoice, either by copy and paste through any AI chat, or directly with a Claude key or an OpenAI-compatible endpoint. The model only extracts facts. The app validates the answer, does the arithmetic and asks the user to check it.
 
@@ -54,7 +57,10 @@ npm run dev
 | `src/lib/invoice.ts` | Data types, totals, numbering, validation |
 | `src/lib/words.ts` | Amounts in Latvian words |
 | `src/lib/ai.ts` | Prompt, answer validation, AI providers |
-| `src/pdf/InvoicePdf.tsx` | Invoice layout. The on-screen preview is drawn from this same PDF |
+| `src/lib/color.ts` | Colours from a picture, readable text colours |
+| `src/pdf/designs.tsx` | The invoice designs. The on-screen preview is drawn from the same PDF |
+
+To add a colourway, add a line to `COLORWAYS` in `src/lib/design.ts`. To add a design, add its name to `TEMPLATES` there and its layout to `DESIGNS` in `src/pdf/designs.tsx`.
 
 ### Privacy and security
 
