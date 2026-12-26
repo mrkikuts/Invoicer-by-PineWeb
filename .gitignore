@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+.env*
+*.local
+# Rēķini un rezerves kopijas satur privātus datus
+*.pdf
+rekviziti-kopija-*.json
