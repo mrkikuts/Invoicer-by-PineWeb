@@ -3,6 +3,8 @@ An open source tool that helps SME's with invoicing. Free to use, forever.
 
 ## Rekvizīti
 
+**[Atvērt programmu / Open the app](https://mrkikuts.github.io/Invoicer-by-PineWeb/)**
+
 Bezmaksas rēķinu izrakstīšana maziem uzņēmumiem. [English below](#english)
 
 Savus datus (nosaukumu, reģistrācijas numuru, IBAN, logotipu) ievadi vienreiz. Pēc tam katram rēķinam vajag tikai saņēmēju, pakalpojumu un cenu, un PDF ir gatavs.
@@ -48,7 +50,7 @@ npm install
 npm run dev
 ```
 
-`npm test` runs the tests. `npm run build` writes a static site to `dist/`, which any static host can serve, from any folder.
+`npm test` runs the tests. `npm run build` writes a static site to `dist/`, which any static host can serve, from any folder. Every push to `main` is tested and published to GitHub Pages by `.github/workflows/pages.yml`. In a fork, first choose Settings → Pages → Source → GitHub Actions.
 
 ### Where things are
 
